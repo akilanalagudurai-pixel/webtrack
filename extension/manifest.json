@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "WebTrack — Auto Browser Sync",
+  "version": "1.1.0",
+  "description": "Automatically syncs your recently visited websites and download history live to your local WebTrack dashboard.",
+  "permissions": [
+    "history",
+    "downloads"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "file:///*"
+  ],
+  "action": {
+    "default_title": "WebTrack Auto-Sync",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "file:///*"
+      ],
+      "js": [
+        "content-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
